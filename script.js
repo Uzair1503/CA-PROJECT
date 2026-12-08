@@ -218,3 +218,28 @@ validationTests.forEach(function (test) {
         validateInputs(instruction, rd, rs, rt)
     );
 });
+// =====================================
+// LAB 9: FEATURE 2 TEST CASES
+// =====================================
+
+console.log("LAB 9 - FEATURE 2 TESTS");
+
+// Test 1
+let test1 = encodeInstruction("ADD", "$a0", "$a1", "$a2");
+console.log("Test 1 - ADD:", test1);
+
+// Test 2
+let test2 = encodeInstruction("SUB", "$t0", "$t1", "$t2");
+console.log("Test 2 - SUB:", test2);
+
+// Test 3
+let test3 = encodeInstruction("AND", "$s0", "$s1", "$s2");
+console.log("Test 3 - AND:", test3);
+
+// Test 4
+let test4 = encodeInstruction("OR", "$t3", "$t4", "$t5");
+console.log("Test 4 - OR:", test4);
+
+// Test 5
+let test5 = encodeInstruction("SLT", "$s3", "$s4", "$s5");
+console.log("Test 5 - SLT:", test5);
