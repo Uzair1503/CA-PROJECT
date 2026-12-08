@@ -1,234 +1,343 @@
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+/* =====================================
+   MIPS R-TYPE INSTRUCTION ENCODER
+   Lab 9 - Front End Design
+   ===================================== */
 
-    <title>MIPS R-Type Instruction Encoder</title>
+/* General Styling */
+* {
+    box-sizing: border-box;
+}
 
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
+body {
+    margin: 0;
+    padding: 25px;
+    font-family: Arial, sans-serif;
+    background-color: #f1f5f9;
+    color: #222;
+}
 
-    <!-- Header Section -->
-    <header>
-        <h1>MIPS R-Type Instruction Encoder</h1>
-        <p>Convert MIPS R-Type instructions into machine code</p>
-        <p>Computer Architecture Lab (SC-402L) | G14 Boys</p>
-    </header>
+/* Header Section */
+header {
+    max-width: 950px;
+    margin: 0 auto 25px;
+    padding: 25px;
+    background-color: #ffffff;
+    border: 1px solid #d9dee5;
+    border-radius: 10px;
+    text-align: center;
+}
 
-    <main>
+header h1 {
+    margin: 0 0 10px;
+    color: #1e3a5f;
+    font-size: 28px;
+}
 
-        <!-- Input Area -->
-        <section class="input-area">
-            <h2>Instruction Input</h2>
+header p {
+    margin: 6px 0;
+    color: #555;
+}
 
-            <div class="form-group">
-                <label for="instruction">Select Instruction:</label>
-                <select id="instruction">
-                    <option value="">Select Instruction</option>
-                    <option value="add">ADD</option>
-                    <option value="sub">SUB</option>
-                    <option value="and">AND</option>
-                    <option value="or">OR</option>
-                    <option value="slt">SLT</option>
-                </select>
-            </div>
+/* Main Content */
+main {
+    max-width: 950px;
+    margin: auto;
+}
 
-            <div class="register-inputs">
+/* Input Area */
+.input-area {
+    margin-bottom: 25px;
+    padding: 25px;
+    background-color: #ffffff;
+    border: 1px solid #d9dee5;
+    border-radius: 10px;
+}
 
-                <div class="form-group">
-                    <label for="rs">RS Register:</label>
-                    <select id="rs">
-                        <option value="">Select RS</option>
-                        <option value="$zero">$zero</option>
-                        <option value="$at">$at</option>
-                        <option value="$v0">$v0</option>
-                        <option value="$v1">$v1</option>
-                        <option value="$a0">$a0</option>
-                        <option value="$a1">$a1</option>
-                        <option value="$a2">$a2</option>
-                        <option value="$a3">$a3</option>
-                        <option value="$t0">$t0</option>
-                        <option value="$t1">$t1</option>
-                        <option value="$t2">$t2</option>
-                        <option value="$t3">$t3</option>
-                        <option value="$t4">$t4</option>
-                        <option value="$t5">$t5</option>
-                        <option value="$t6">$t6</option>
-                        <option value="$t7">$t7</option>
-                        <option value="$s0">$s0</option>
-                        <option value="$s1">$s1</option>
-                        <option value="$s2">$s2</option>
-                        <option value="$s3">$s3</option>
-                        <option value="$s4">$s4</option>
-                        <option value="$s5">$s5</option>
-                        <option value="$s6">$s6</option>
-                        <option value="$s7">$s7</option>
-                        <option value="$t8">$t8</option>
-                        <option value="$t9">$t9</option>
-                        <option value="$k0">$k0</option>
-                        <option value="$k1">$k1</option>
-                        <option value="$gp">$gp</option>
-                        <option value="$sp">$sp</option>
-                        <option value="$fp">$fp</option>
-                        <option value="$ra">$ra</option>
-                    </select>
-                </div>
+.input-area h2,
+.result-area h2,
+.reference-area h2 {
+    margin-top: 0;
+    color: #1e3a5f;
+}
 
-                <div class="form-group">
-                    <label for="rt">RT Register:</label>
-                    <select id="rt">
-                        <option value="">Select RT</option>
-                        <option value="$zero">$zero</option>
-                        <option value="$at">$at</option>
-                        <option value="$v0">$v0</option>
-                        <option value="$v1">$v1</option>
-                        <option value="$a0">$a0</option>
-                        <option value="$a1">$a1</option>
-                        <option value="$a2">$a2</option>
-                        <option value="$a3">$a3</option>
-                        <option value="$t0">$t0</option>
-                        <option value="$t1">$t1</option>
-                        <option value="$t2">$t2</option>
-                        <option value="$t3">$t3</option>
-                        <option value="$t4">$t4</option>
-                        <option value="$t5">$t5</option>
-                        <option value="$t6">$t6</option>
-                        <option value="$t7">$t7</option>
-                        <option value="$s0">$s0</option>
-                        <option value="$s1">$s1</option>
-                        <option value="$s2">$s2</option>
-                        <option value="$s3">$s3</option>
-                        <option value="$s4">$s4</option>
-                        <option value="$s5">$s5</option>
-                        <option value="$s6">$s6</option>
-                        <option value="$s7">$s7</option>
-                        <option value="$t8">$t8</option>
-                        <option value="$t9">$t9</option>
-                        <option value="$k0">$k0</option>
-                        <option value="$k1">$k1</option>
-                        <option value="$gp">$gp</option>
-                        <option value="$sp">$sp</option>
-                        <option value="$fp">$fp</option>
-                        <option value="$ra">$ra</option>
-                    </select>
-                </div>
+/* Form Groups */
+.form-group {
+    margin-bottom: 18px;
+}
 
-                <div class="form-group">
-                    <label for="rd">RD Register:</label>
-                    <select id="rd">
-                        <option value="">Select RD</option>
-                        <option value="$zero">$zero</option>
-                        <option value="$at">$at</option>
-                        <option value="$v0">$v0</option>
-                        <option value="$v1">$v1</option>
-                        <option value="$a0">$a0</option>
-                        <option value="$a1">$a1</option>
-                        <option value="$a2">$a2</option>
-                        <option value="$a3">$a3</option>
-                        <option value="$t0">$t0</option>
-                        <option value="$t1">$t1</option>
-                        <option value="$t2">$t2</option>
-                        <option value="$t3">$t3</option>
-                        <option value="$t4">$t4</option>
-                        <option value="$t5">$t5</option>
-                        <option value="$t6">$t6</option>
-                        <option value="$t7">$t7</option>
-                        <option value="$s0">$s0</option>
-                        <option value="$s1">$s1</option>
-                        <option value="$s2">$s2</option>
-                        <option value="$s3">$s3</option>
-                        <option value="$s4">$s4</option>
-                        <option value="$s5">$s5</option>
-                        <option value="$s6">$s6</option>
-                        <option value="$s7">$s7</option>
-                        <option value="$t8">$t8</option>
-                        <option value="$t9">$t9</option>
-                        <option value="$k0">$k0</option>
-                        <option value="$k1">$k1</option>
-                        <option value="$gp">$gp</option>
-                        <option value="$sp">$sp</option>
-                        <option value="$fp">$fp</option>
-                        <option value="$ra">$ra</option>
-                    </select>
-                </div>
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
 
-            </div>
+/* Dropdown Lists */
+select {
+    width: 100%;
+    max-width: 350px;
+    padding: 11px;
+    font-size: 15px;
+    border: 1px solid #cbd2da;
+    border-radius: 5px;
+    background-color: #ffffff;
+    color: #222;
+}
 
-            <button type="button" id="encodeButton">
-                Encode Instruction
-            </button>
-        </section>
+select:focus {
+    outline: 2px solid #93b4f5;
+    border-color: #2563eb;
+}
 
-        <!-- Result Area -->
-        <section class="result-area">
-            <h2>Encoding Results</h2>
+/* Register Inputs */
+.register-inputs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-top: 20px;
+}
 
-            <div class="field-results">
-                <h3>R-Type Instruction Fields</h3>
+/* Encode Button */
+button {
+    margin-top: 10px;
+    padding: 12px 22px;
+    background-color: #2563eb;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
 
-                <div class="table-container">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Field</th>
-                                <th>Binary Value</th>
-                            </tr>
-                        </thead>
+button:hover {
+    background-color: #1d4ed8;
+}
 
-                        <tbody>
-                            <tr><td>Opcode</td><td id="opcode">------</td></tr>
-                            <tr><td>RS</td><td id="rsResult">-----</td></tr>
-                            <tr><td>RT</td><td id="rtResult">-----</td></tr>
-                            <tr><td>RD</td><td id="rdResult">-----</td></tr>
-                            <tr><td>Shamt</td><td id="shamt">-----</td></tr>
-                            <tr><td>Funct</td><td id="funct">------</td></tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
+button:active {
+    transform: scale(0.98);
+}
 
-            <h3>32-bit Binary Output</h3>
-            <div class="output" id="binaryOutput">
-                Binary result will appear here
-            </div>
+/* Result Area */
+.result-area {
+    margin-bottom: 25px;
+    padding: 25px;
+    background-color: #ffffff;
+    border: 1px solid #d9dee5;
+    border-radius: 10px;
+}
 
-            <h3>Hexadecimal Output</h3>
-            <div class="output" id="hexOutput">
-                Hex result will appear here
-            </div>
-        </section>
+/* Result Headings */
+.result-area h3 {
+    margin-top: 22px;
+    color: #334155;
+    font-size: 17px;
+}
 
-        <!-- Function Code Reference -->
-        <section class="reference-area">
-            <h2>R-Type Function Code Reference</h2>
+.section-description {
+    color: #64748b;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
 
-            <div class="table-container">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Instruction</th>
-                            <th>Function Code</th>
-                        </tr>
-                    </thead>
+/* =====================================
+   LAB 9: COLOURED INSTRUCTION FIELD CARDS
+   ===================================== */
 
-                    <tbody>
-                        <tr><td>ADD</td><td>100000</td></tr>
-                        <tr><td>SUB</td><td>100010</td></tr>
-                        <tr><td>AND</td><td>100100</td></tr>
-                        <tr><td>OR</td><td>100101</td></tr>
-                        <tr><td>SLT</td><td>101010</td></tr>
-                    </tbody>
-                </table>
-            </div>
-        </section>
+.field-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 20px;
+}
 
-    </main>
+/* Common Field Card Styling */
+.field-card {
+    min-height: 125px;
+    padding: 18px 12px;
+    border-radius: 9px;
+    border: 1px solid transparent;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
 
-    <!-- Connect JavaScript -->
-    <script src="script.js"></script>
+.field-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.10);
+}
 
-</body>
-</html>
+/* Different Colours for Six Fields */
+
+.opcode-card {
+    background-color: #dbeafe;
+    border-color: #93c5fd;
+}
+
+.rs-card {
+    background-color: #dcfce7;
+    border-color: #86efac;
+}
+
+.rt-card {
+    background-color: #fef3c7;
+    border-color: #fcd34d;
+}
+
+.rd-card {
+    background-color: #fce7f3;
+    border-color: #f9a8d4;
+}
+
+.shamt-card {
+    background-color: #ede9fe;
+    border-color: #c4b5fd;
+}
+
+.funct-card {
+    background-color: #cffafe;
+    border-color: #67e8f9;
+}
+
+/* Field Names */
+.field-name {
+    font-size: 15px;
+    font-weight: bold;
+    color: #1e293b;
+    letter-spacing: 1px;
+}
+
+/* Number of Bits */
+.field-bits {
+    font-size: 11px;
+    color: #475569;
+    font-weight: bold;
+}
+
+/* Binary Values */
+.field-value {
+    font-family: monospace;
+    font-size: 20px;
+    font-weight: bold;
+    color: #0f172a;
+    letter-spacing: 1px;
+    overflow-wrap: anywhere;
+    text-align: center;
+}
+
+/* Total Bits */
+.total-bits {
+    margin-top: 20px;
+    padding: 12px;
+    background-color: #eff6ff;
+    border-radius: 6px;
+    text-align: center;
+    color: #1e40af;
+    font-weight: bold;
+}
+
+/* Tables */
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    background-color: #ffffff;
+}
+
+th,
+td {
+    padding: 12px;
+    border: 1px solid #d9dee5;
+    text-align: left;
+}
+
+th {
+    background-color: #e8eef7;
+    color: #1e3a5f;
+}
+
+tbody tr:nth-child(even) {
+    background-color: #f8fafc;
+}
+
+/* Binary and Hexadecimal Output */
+.output {
+    padding: 15px;
+    margin-top: 10px;
+    background-color: #f0f2f5;
+    border: 1px solid #d9dee5;
+    border-radius: 6px;
+    font-family: monospace;
+    font-size: 15px;
+    overflow-wrap: anywhere;
+    min-height: 45px;
+}
+
+/* Function Code Reference */
+.reference-area {
+    margin-bottom: 25px;
+    padding: 25px;
+    background-color: #ffffff;
+    border: 1px solid #d9dee5;
+    border-radius: 10px;
+}
+
+/* Mobile Responsive Design */
+@media (max-width: 650px) {
+
+    body {
+        padding: 12px;
+    }
+
+    header h1 {
+        font-size: 22px;
+    }
+
+    .register-inputs {
+        grid-template-columns: 1fr;
+        gap: 5px;
+    }
+
+    .field-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    .field-card {
+        min-height: 110px;
+        padding: 12px 8px;
+    }
+
+    .field-value {
+        font-size: 17px;
+    }
+
+    .input-area,
+    .result-area,
+    .reference-area {
+        padding: 16px;
+    }
+
+    th,
+    td {
+        padding: 9px;
+        font-size: 13px;
+    }
+}
+
+/* Very Small Screens */
+@media (max-width: 350px) {
+
+    .field-grid {
+        grid-template-columns: 1fr;
+    }
+}
