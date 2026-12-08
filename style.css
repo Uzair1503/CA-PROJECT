@@ -1,4 +1,9 @@
 
+/* =====================================
+   MIPS R-TYPE INSTRUCTION ENCODER
+   Lab 9 - Front End Design
+   ===================================== */
+
 /* General Styling */
 * {
     box-sizing: border-box;
@@ -8,7 +13,7 @@ body {
     margin: 0;
     padding: 25px;
     font-family: Arial, sans-serif;
-    background-color: #f4f6f8;
+    background-color: #f1f5f9;
     color: #222;
 }
 
@@ -130,6 +135,111 @@ button:active {
     font-size: 17px;
 }
 
+.section-description {
+    color: #64748b;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+/* =====================================
+   LAB 9: COLOURED INSTRUCTION FIELD CARDS
+   ===================================== */
+
+.field-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 20px;
+}
+
+/* Common Field Card Styling */
+.field-card {
+    min-height: 125px;
+    padding: 18px 12px;
+    border-radius: 9px;
+    border: 1px solid transparent;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.field-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.10);
+}
+
+/* Different Colours for Six Fields */
+
+.opcode-card {
+    background-color: #dbeafe;
+    border-color: #93c5fd;
+}
+
+.rs-card {
+    background-color: #dcfce7;
+    border-color: #86efac;
+}
+
+.rt-card {
+    background-color: #fef3c7;
+    border-color: #fcd34d;
+}
+
+.rd-card {
+    background-color: #fce7f3;
+    border-color: #f9a8d4;
+}
+
+.shamt-card {
+    background-color: #ede9fe;
+    border-color: #c4b5fd;
+}
+
+.funct-card {
+    background-color: #cffafe;
+    border-color: #67e8f9;
+}
+
+/* Field Names */
+.field-name {
+    font-size: 15px;
+    font-weight: bold;
+    color: #1e293b;
+    letter-spacing: 1px;
+}
+
+/* Number of Bits */
+.field-bits {
+    font-size: 11px;
+    color: #475569;
+    font-weight: bold;
+}
+
+/* Binary Values */
+.field-value {
+    font-family: monospace;
+    font-size: 20px;
+    font-weight: bold;
+    color: #0f172a;
+    letter-spacing: 1px;
+    overflow-wrap: anywhere;
+    text-align: center;
+}
+
+/* Total Bits */
+.total-bits {
+    margin-top: 20px;
+    padding: 12px;
+    background-color: #eff6ff;
+    border-radius: 6px;
+    text-align: center;
+    color: #1e40af;
+    font-weight: bold;
+}
+
 /* Tables */
 .table-container {
     width: 100%;
@@ -197,6 +307,20 @@ tbody tr:nth-child(even) {
         gap: 5px;
     }
 
+    .field-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    .field-card {
+        min-height: 110px;
+        padding: 12px 8px;
+    }
+
+    .field-value {
+        font-size: 17px;
+    }
+
     .input-area,
     .result-area,
     .reference-area {
@@ -207,5 +331,13 @@ tbody tr:nth-child(even) {
     td {
         padding: 9px;
         font-size: 13px;
+    }
+}
+
+/* Very Small Screens */
+@media (max-width: 350px) {
+
+    .field-grid {
+        grid-template-columns: 1fr;
     }
 }
